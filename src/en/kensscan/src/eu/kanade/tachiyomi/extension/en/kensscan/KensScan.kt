@@ -524,7 +524,7 @@ abstract class KensScan :
         // Don't erase previously fetched metadata when no extra search runs.
         manga.author = oldManga?.author
         manga.artist = oldManga?.artist
-        if (manga.genre.isNullOrBlank()) manga.genre = oldManga?.genre
+        // Do not copy the caller's effective genres: they may include personal tags.
         if (manga.status == SManga.UNKNOWN) oldManga?.status?.let { manga.status = it }
         val savedNames = savedAlternativeNames(oldManga?.description)
         val pageNames = savedAlternativeNames(manga.description)
@@ -551,6 +551,8 @@ abstract class KensScan :
                 formatAlternativeNames(finalNames),
             ).joinToString("\n\n")
         }
+        // Apply the fallback after any search-card lookup can supply real genres.
+        if (manga.genre.isNullOrBlank()) manga.genre = "Kens"
         return manga
     }
 

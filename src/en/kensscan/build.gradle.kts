@@ -7,7 +7,7 @@ plugins {
 keiyoushi {
     name = "Kens Scans"
     pkgName = "en.kensscancustom"
-    versionCode = 12
+    versionCode = 13
     contentWarning = ContentWarning.MIXED
     libVersion = "1.6"
 
